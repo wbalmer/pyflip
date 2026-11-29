@@ -51,7 +51,7 @@ offset_STAR = nn.Parameter(torch.FloatTensor([0., 0.])).to(DEVICE)
 
 instrument = create_STPSF_model(from_obs=scidatapath)
 
-generate_STPSF_model_params(instrument, spec_type='M1V', catalog_spec='phoenix', input_spectrum=spectrum_source, num_wl=21,oversample=2, folder_to_save=data_dir,return_data=False)
+generate_STPSF_model_params(instrument, spec_type='M0V', catalog_spec='phoenix', input_spectrum=spectrum_source, num_wl=21,oversample=2, folder_to_save=data_dir,return_data=False)
 
 _, _, _, _, wlen_weights, _ = load_model_data(data_dir=data_dir)
 
