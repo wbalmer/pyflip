@@ -144,7 +144,7 @@ px_mask = torch.from_numpy(px_mask).to(DEVICE)[None]
 ### Inject planet(s) and such to track SNR
 # Only needed on science target really
 
-flux_n_5_sigma = 10 # inject planet 5 times brighter than the 5 sigma photon noise limit
+flux_n_5_sigma = 5 # inject planet 5 times brighter than the 5 sigma photon noise limit
 
 fakes = [{'pos_x_px':5., 'pos_y_px': -10.}] # fake planet locations, relative to center of the array, in px
 
@@ -158,7 +158,7 @@ sci_loss_weight = 0.05 # How much to weigh down the loss function when evaluatin
 
 measure_SNR_every = 300 # measure the SNR of the fake planet(s) every how many iterations 
 
-stage_cutoffs = [600, 3500, 5500, 6100, 11000] # Iterations separating stage 1.1, 1.2, 1.3, 2.1 and 2.2 in our default stage framework
+stage_cutoffs = [600, 3500, 5500, 6100, 13000] # Iterations separating stage 1.1, 1.2, 1.3, 2.1 and 2.2 in our default stage framework
 
 
 tbar = tqdm.tqdm(range(scheduler_iters + 1), mininterval=30.0)
@@ -224,17 +224,12 @@ for i in tbar:
     if i%measure_SNR_every == 0 and i > stage_cutoffs[2]: # only measure in science target
         residual_sci = sci - PSF 
         residual_sci = residual_sci.detach().cpu().numpy()
-        signal_peaks, signal_losses, snrs = track_SNR(residual_sci, i, fakes, injected_fluxes,mask_name='MASKLWBAR_NARROW', snr_smooth_sigma=1., px_mask_numpy=px_mask_numpy)
+        signal_peaks, signal_losses, snrs = track_SNR(residual_sci, i, fakes, injected_fluxes,mask_name='MASK335R', snr_smooth_sigma=1., px_mask_numpy=px_mask_numpy, vis_dir_iterations=save_dir+'/vis_iters/')
         signal_peaks_arr.append(signal_peaks)
         signal_losses_arr.append(signal_losses)
         snrs_arr.append(snrs)
         track_iters.append(i)
 
-        # also track lyot parameters
-        lyot_rots.append(diffnircam.optical_system.NIRCamLyotstop.pupil_shifts.rotation.detach().cpu().numpy())
-        lyot_xs.append(diffnircam.optical_system.NIRCamLyotstop.pupil_shifts.x_shift.detach().cpu().numpy())
-        lyot_ys.append(diffnircam.optical_system.NIRCamLyotstop.pupil_shifts.y_shift.detach().cpu().numpy())
-        lyot_scales.append(diffnircam.optical_system.NIRCamLyotstop.pupil_shifts.scale.detach().cpu().numpy())
 
 # After everything, save these diagnostics and such 
 signal_peaks_arr = np.array(signal_peaks_arr)
@@ -242,35 +237,7 @@ signal_losses_arr = np.array(signal_losses_arr)
 snrs_arr = np.array(snrs_arr)
 track_iters = np.array(track_iters)
 
-lyot_rots_arr = np.array(lyot_rots)
-lyot_xs_arr = np.array(lyot_xs)
-lyot_ys_arr = np.array(lyot_ys)
-lyot_scales_arr = np.array(lyot_scales)
-
-np.save(save_dir+'/lyot_rots.npy', lyot_rots_arr)
-np.save(save_dir+'/lyot_xs.npy', lyot_xs_arr)
-np.save(save_dir+'/lyot_xs.npy', lyot_ys_arr)
-np.save(save_dir+'/lyot_scales.npy', lyot_scales_arr)
-
 plt.figure()
-plt.plot(np.arange(len(lyot_rots_arr)), lyot_rots_arr)
-plt.title(lyot_rots_arr[-1])
-plt.savefig(save_dir+'/lyot_rotation.png')
+plt.plot(track_iters, snrs)
+plt.savefig(save_dir+'/snr_v_time.png')
 plt.close()
-
-plt.figure()
-plt.plot(np.arange(len(lyot_xs_arr)), lyot_xs_arr)
-plt.title(lyot_rots_arr[-1])
-plt.savefig(save_dir+'/lyot_xshifts.png')
-plt.close()
-
-plt.figure()
-plt.plot(np.arange(len(lyot_ys_arr)), lyot_ys_arr)
-plt.title(lyot_rots_arr[-1])
-plt.savefig(save_dir+'/lyot_yshifts.png')
-plt.close()
-
-# plt.figure()
-# plt.plot(track_iters, snrs)
-# plt.savefig(save_dir+'/snr_v_time.png')
-# plt.close()
