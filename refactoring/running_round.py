@@ -117,8 +117,8 @@ scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=schedule
 
 
 ######### LOAD RELEVANT DATA
-ref, ref_noise = load_and_crop_data(refdatapath, num_det_px=80, coron_type='MASKLWBAR_NARROW')
-sci, sci_noise = load_and_crop_data(scidatapath, num_det_px=80, coron_type='MASKLWBAR_NARROW')
+ref, ref_noise = load_and_crop_data(refdatapath, num_det_px=80, coron_type='MASK335R')
+sci, sci_noise = load_and_crop_data(scidatapath, num_det_px=80, coron_type='MASK335R')
 
 fig, ax = plt.subplots(2,2)
 ax[0,0].imshow(sci[0])

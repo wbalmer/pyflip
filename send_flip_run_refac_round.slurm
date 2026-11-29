@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=flip_bar  # Job name
+#SBATCH --job-name=flip_round  # Job name
 #SBATCH --output=/projects/b1094/balmer/flip_results/RJX0506/output.txt
 #SBATCH --error=/projects/b1094/balmer/flip_results/RJX0506/error.txt
 #SBATCH --account=b53080              # allocation/account
