@@ -28,7 +28,7 @@ data_dir = '/projects/b1094/balmer/flip_data/SME20/medsub/'
 save_dir = f"/projects/b1094/balmer/flip_results/{project}"
 
 refdatapath = data_dir+'/jw05835006001_03106_00001_nrcalong_calints.fits'
-scidatapath = data_dir+'/jw05835038001_03106_00001_nrcalong_calints.fits'
+scidatapath = data_dir+'/jw05835038001_03103_00001_nrcalong_calints.fits'
 
 os.makedirs(save_dir,exist_ok=True)
 
