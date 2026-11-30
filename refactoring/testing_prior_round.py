@@ -208,7 +208,7 @@ sci, sci_noise = load_and_crop_data(scidatapath, num_det_px=80, coron_type='MASK
 
 # hack for now
 px_mask = np.ones_like(sci_noise[0])
-px_mask[np.where(np.isnan(sci_noise[0]))] = 0
+# px_mask[np.where(np.isnan(sci_noise[0]))] = 0
 
 px_mask = px_mask.astype(np.float32)
 px_mask_numpy = px_mask.copy()
