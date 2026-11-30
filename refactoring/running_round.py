@@ -23,12 +23,12 @@ from synphot.spectrum import SourceSpectrum
 
 peak_flux_star  = nn.Parameter(torch.FloatTensor([1.]))
 
-project = "RXJ0506"
-data_dir = '/projects/b1094/balmer/flip_data/RXJ0506/medsub/'
+project = "SME20"
+data_dir = '/projects/b1094/balmer/flip_data/SME20/medsub/'
 save_dir = f"/projects/b1094/balmer/flip_results/{project}"
 
 refdatapath = data_dir+'/jw05835006001_03106_00001_nrcalong_calints.fits'
-scidatapath = data_dir+'/jw05835029001_03106_00001_nrcalong_calints.fits'
+scidatapath = data_dir+'/jw05835038001_03106_00001_nrcalong_calints.fits'
 
 os.makedirs(save_dir,exist_ok=True)
 
