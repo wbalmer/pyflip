@@ -135,7 +135,7 @@ plt.savefig(save_dir+'/cropped_data.png')
 
 # hack for now
 px_mask = np.ones_like(sci_noise[0])
-# px_mask[np.where(np.isnan(sci_noise[0]))] = 0
+px_mask[np.where(np.isnan(sci_noise[0]))] = 0
 
 px_mask = px_mask.astype(np.float32)
 px_mask_numpy = px_mask.copy()

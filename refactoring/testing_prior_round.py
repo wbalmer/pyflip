@@ -204,7 +204,12 @@ sci, sci_noise = load_and_crop_data(scidatapath, num_det_px=80, coron_type='MASK
 # Array with 0s and 1s, used to mask certain pixels (e.g., dead or hot pixels) from contributing to the loss function
 # Has to be provided by the user, probably after a first pass. Will depend on the pixel cleaning routine used.
 # It can also be used to mask out full regions of the image from the optimization, for arbitrary testing.
-px_mask = np.load('../HIP65426/model_setup/pixel_masks/pixel_masks.npy')
+# px_mask = np.load('../HIP65426/model_setup/pixel_masks/pixel_masks.npy')
+
+# hack for now
+px_mask = np.ones_like(sci_noise[0])
+px_mask[np.where(np.isnan(sci_noise[0]))] = 0
+
 px_mask = px_mask.astype(np.float32)
 px_mask_numpy = px_mask.copy()
 px_mask = torch.from_numpy(px_mask).to(DEVICE)[None]
